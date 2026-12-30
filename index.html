@@ -4,13 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
+<meta name="theme-color" content="#07070b">
+
 <title>BHALO NETWORK | Official Community</title>
 
+<meta name="description" content="Welcome to BHALO NETWORK. Join our Discord community, connect with us and explore our tutorials.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
+:root {
+    --bg: #07070b;
+    --surface: #101018;
+    --surface2: #151522;
+    --accent: #6557ff;
+    --accent2: #9b70ff;
+    --text: #ffffff;
+    --muted: #9999aa;
+    --border: rgba(255,255,255,.08);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -19,88 +35,128 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #08090d;
-    color: white;
+    background: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    background: #5865f2;
-    filter: blur(180px);
-    opacity: .17;
-    top: -200px;
-    left: -150px;
-    z-index: -1;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 450px;
-    height: 450px;
-    background: #9333ea;
-    filter: blur(180px);
-    opacity: .12;
-    bottom: -200px;
-    right: -150px;
-    z-index: -1;
-}
-
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(8,9,13,.85);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid #ffffff10;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: #7280ff;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 30px;
-}
-
-nav a {
-    color: #aaa;
+a {
     text-decoration: none;
-    font-size: 14px;
-    transition: .3s;
+    color: inherit;
 }
 
-nav a:hover {
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--accent);
     color: white;
 }
 
-.nav-btn {
-    background: #5865f2;
-    color: white !important;
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #5140ff;
+    filter: blur(180px);
+    opacity: .12;
+    top: -180px;
+    left: -150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.background-glow-two {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #8c36ff;
+    filter: blur(180px);
+    opacity: .10;
+    right: -180px;
+    bottom: -180px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    width: 100%;
+    padding: 19px 7%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7,7,11,.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.logo-mark {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#6557ff,#a16bff);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    box-shadow: 0 0 20px #6557ff44;
+}
+
+.logo span {
+    color: #8c7bff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: #a5a5b5;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-join {
     padding: 11px 18px;
+    background: var(--accent);
+    color: white !important;
     border-radius: 9px;
 }
+
+.nav-join:hover {
+    background: #8174ff;
+}
+
+/* HERO */
 
 .hero {
     min-height: 100vh;
@@ -108,258 +164,477 @@ nav a:hover {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 130px 20px 80px;
+    padding: 140px 20px 100px;
+    position: relative;
 }
 
 .hero-content {
-    max-width: 850px;
+    max-width: 900px;
     animation: fadeUp 1s ease;
 }
 
-.badge {
-    display: inline-block;
-    background: #5865f21a;
-    border: 1px solid #5865f255;
-    color: #a6afff;
-    padding: 9px 17px;
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #6557ff55;
+    background: #6557ff12;
+    padding: 10px 17px;
     border-radius: 50px;
-    font-size: 12px;
-    margin-bottom: 28px;
+    font-size: 11px;
+    color: #b1a8ff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    background: #45e69b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #45e69b;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 8vw, 85px);
-    line-height: 1.08;
-    letter-spacing: -4px;
+    font-size: clamp(42px,8vw,86px);
     font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1.05;
 }
 
-.hero h1 span {
-    background: linear-gradient(90deg,#5865f2,#b18aff);
+.gradient-text {
+    background: linear-gradient(100deg,#7669ff,#c08bff);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-.hero p {
-    color: #999eac;
-    max-width: 650px;
+.hero-description {
+    max-width: 620px;
     margin: 25px auto;
-    line-height: 1.8;
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--muted);
 }
 
-.buttons {
+.hero-buttons {
     display: flex;
     justify-content: center;
-    gap: 15px;
     flex-wrap: wrap;
-    margin-top: 30px;
+    gap: 14px;
+    margin-top: 32px;
 }
 
 .btn {
-    display: inline-block;
-    text-decoration: none;
-    padding: 15px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 15px 23px;
     border-radius: 11px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     transition: .3s;
 }
 
-.primary {
-    background: #5865f2;
+.btn-primary {
+    background: linear-gradient(135deg,#6557ff,#8264ff);
     color: white;
-    box-shadow: 0 10px 30px #5865f244;
+    box-shadow: 0 10px 30px #6557ff30;
 }
 
-.primary:hover {
-    background: #7280ff;
+.btn-primary:hover {
     transform: translateY(-4px);
+    box-shadow: 0 15px 35px #6557ff55;
 }
 
-.secondary {
-    color: white;
-    border: 1px solid #ffffff25;
+.btn-secondary {
     background: #ffffff08;
+    border: 1px solid var(--border);
+    color: white;
 }
 
-.secondary:hover {
-    background: #ffffff18;
+.btn-secondary:hover {
+    background: #ffffff12;
     transform: translateY(-4px);
 }
+
+/* SECTION COMMON */
 
 .section {
     padding: 100px 7%;
 }
 
-.section-title {
+.section-heading {
     text-align: center;
     margin-bottom: 50px;
 }
 
-.section-title h2 {
+.section-label {
+    color: #9385ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
     font-size: clamp(28px,5vw,40px);
-    margin-bottom: 12px;
+    letter-spacing: -1.5px;
+    margin-bottom: 13px;
 }
 
-.section-title p {
-    color: #888b96;
-    font-size: 14px;
-}
-
-.discord-card {
-    max-width: 850px;
-    margin: auto;
-    padding: 45px 30px;
-    border: 1px solid #ffffff12;
-    border-radius: 22px;
-    text-align: center;
-    background: linear-gradient(135deg,#171a2a,#101117);
-    box-shadow: 0 20px 80px #0008;
-    transition: .3s;
-}
-
-.discord-card:hover {
-    border-color: #5865f255;
-    transform: translateY(-5px);
-}
-
-.discord-icon {
-    width: 85px;
-    height: 85px;
-    margin: auto auto 22px;
-    border-radius: 22px;
-    display: grid;
-    place-items: center;
-    background: #5865f2;
-    font-size: 40px;
-    box-shadow: 0 10px 35px #5865f255;
-}
-
-.discord-card h2 {
-    font-size: 28px;
-    margin-bottom: 12px;
-}
-
-.discord-card p {
-    color: #9699a6;
-    line-height: 1.7;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    max-width: 850px;
-    margin: 40px auto 0;
-}
-
-.stat {
-    text-align: center;
-    padding: 28px 15px;
-    border-radius: 16px;
-    border: 1px solid #ffffff12;
-    background: #ffffff05;
-}
-
-.stat h3 {
-    font-size: 30px;
-    color: #8290ff;
-    margin-bottom: 8px;
-}
-
-.stat p {
-    font-size: 12px;
-    color: #9295a1;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.feature {
-    background: #ffffff06;
-    border: 1px solid #ffffff12;
-    padding: 30px 25px;
-    border-radius: 17px;
-    transition: .3s;
-}
-
-.feature:hover {
-    transform: translateY(-7px);
-    border-color: #5865f277;
-    background: #5865f20c;
-}
-
-.feature-icon {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.feature h3 {
-    font-size: 18px;
-    margin-bottom: 12px;
-}
-
-.feature p {
-    color: #999daa;
+.section-heading p {
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
 }
 
-.about {
-    max-width: 800px;
-    text-align: center;
+/* DISCORD */
+
+.discord-card {
+    max-width: 950px;
     margin: auto;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 65px 25px;
+    background: linear-gradient(135deg,#15152b,#10101a 65%);
+    border: 1px solid #6557ff35;
+    border-radius: 22px;
 }
 
-.about p {
-    color: #a0a3af;
+.discord-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #6557ff;
+    filter: blur(120px);
+    opacity: .2;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.discord-content {
+    position: relative;
+    z-index: 1;
+}
+
+.discord-icon {
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 25px;
+    border-radius: 23px;
+    background: linear-gradient(135deg,#5865f2,#7886ff);
+    box-shadow: 0 0 35px #5865f255;
+}
+
+.discord-icon svg {
+    width: 42px;
+    height: 42px;
+    fill: white;
+}
+
+.discord-card h3 {
+    font-size: 29px;
+    margin-bottom: 13px;
+}
+
+.discord-card p {
+    color: #a2a2b2;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 520px;
+    margin: auto auto 25px;
+}
+
+/* FEATURES */
+
+.features {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.feature {
+    padding: 30px 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    border-color: #6557ff77;
+    background: #131322;
+}
+
+.feature-icon {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    font-size: 15px;
+    margin-bottom: 11px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* HOW TO GET IP */
+
+.ip-section {
+    background: linear-gradient(180deg,transparent,#10101a55,transparent);
+}
+
+.video-card {
+    max-width: 900px;
+    margin: auto;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #000;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    top: 0;
+    left: 0;
+}
+
+.video-info {
+    padding: 22px 5px 7px;
+}
+
+.video-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* SOCIALS */
+
+.social-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+}
+
+.social-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 27px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.social-card:hover {
+    transform: translateY(-7px);
+    border-color: #7669ff88;
+    background: #151525;
+}
+
+.social-icon {
+    width: 52px;
+    height: 52px;
+    margin: auto auto 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffffff0b;
+    font-size: 25px;
+}
+
+.social-card h3 {
     font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.social-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.social-card .follow {
+    display: inline-block;
+    margin-top: 18px;
+    color: #9688ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ABOUT */
+
+.about-box {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    padding: 45px 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 13px;
     line-height: 2;
 }
 
+/* FOOTER */
+
 footer {
-    border-top: 1px solid #ffffff12;
-    padding: 30px 7%;
+    padding: 35px 7%;
+    border-top: 1px solid var(--border);
     text-align: center;
-    color: #777b89;
-    font-size: 12px;
 }
 
-footer span {
-    color: #8290ff;
+.footer-logo {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 13px;
 }
+
+.footer-logo span {
+    color: #8979ff;
+}
+
+footer p {
+    color: #777787;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #9999aa;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+/* ANIMATION */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@media(max-width: 768px) {
+/* RESPONSIVE */
+
+@media(max-width:850px) {
     nav {
-        padding: 18px 5%;
+        padding: 16px 5%;
     }
 
-    nav ul {
-        display: none;
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo-mark {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-join {
+        padding: 8px 11px;
+    }
+
+    .hero {
+        min-height: 90vh;
+        padding-top: 160px;
     }
 
     .hero h1 {
         letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 12px;
     }
 
     .section {
@@ -370,113 +645,134 @@ footer span {
         grid-template-columns: 1fr;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
-        gap: 12px;
+    .social-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 
     .discord-card {
-        padding: 35px 20px;
+        padding: 45px 18px;
+    }
+
+    .discord-card h3 {
+        font-size: 23px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<div class="background-glow"></div>
+<div class="background-glow-two"></div>
+
+<!-- NAVIGATION -->
+
 <nav>
-    <div class="logo">BHALO<span> NETWORK</span></div>
 
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#community">Community</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#about">About</a></li>
-    </ul>
+    <a href="#home" class="logo">
+        <div class="logo-mark">B</div>
+        <div>BHALO <span>NETWORK</span></div>
+    </a>
 
-    <a class="nav-btn" href="#community">Join Us</a>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#community">Discord</a>
+        <a href="#ip">How to Get IP</a>
+        <a href="#socials">Socials</a>
+        <a href="https://discord.gg/NfaGdeD5Gq"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="nav-join">Join Now ↗</a>
+    </div>
+
 </nav>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+
     <div class="hero-content">
 
-        <div class="badge">
-            ✨ WELCOME TO BHALO NETWORK
+        <div class="hero-badge">
+            <span class="online-dot"></span>
+            WELCOME TO BHALO NETWORK
         </div>
 
         <h1>
-            YOUR NEW <span>COMMUNITY</span><br>
-            STARTS HERE.
+            MORE THAN<br>
+            <span class="gradient-text">A COMMUNITY.</span>
         </h1>
 
-        <p>
-            Welcome to BHALO NETWORK! Meet amazing people,
-            make new friends, share your interests and become
-            part of an awesome Discord community.
+        <p class="hero-description">
+            Welcome to BHALO NETWORK. Connect with amazing
+            people, discover new experiences and become part
+            of a community built for everyone.
         </p>
 
-        <div class="buttons">
-            <a href="#community" class="btn primary">
-                🚀 Join Our Discord
+        <div class="hero-buttons">
+
+            <a href="https://discord.gg/NfaGdeD5Gq"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Join Our Discord ↗
             </a>
 
-            <a href="#features" class="btn secondary">
-                Explore Community →
+            <a href="#ip" class="btn btn-secondary">
+                How to Get IP ↓
             </a>
+
         </div>
 
     </div>
+
 </section>
 
-<!-- COMMUNITY -->
+<!-- DISCORD -->
 
 <section class="section" id="community">
 
-    <div class="section-title">
-        <h2>Join Our Community</h2>
-        <p>Everything starts with one click.</p>
+    <div class="section-heading">
+
+        <div class="section-label">OUR COMMUNITY</div>
+
+        <h2>Join The Network.</h2>
+
+        <p>
+            Your next favourite community is just one click away.
+        </p>
+
     </div>
 
     <div class="discord-card">
 
-        <div class="discord-icon">🎮</div>
+        <div class="discord-content">
 
-        <h2>BHALO NETWORK</h2>
+            <div class="discord-icon">
 
-        <p>
-            Join our Discord server and become a part
-            of the family. Chat, connect, play and have fun!
-        </p>
+                <svg viewBox="0 0 127.14 96.36"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M107.7 8.07A105.15 105.15 0 0081.47 0a72.06 72.06 0 00-3.36 6.83 97.68 97.68 0 00-29.12 0A72.37 72.37 0 0045.63 0a105.89 105.89 0 00-26.25 8.09C2.8 32.55-1.7 56.4.55 79.91a105.73 105.73 0 0032.14 16.19 77.7 77.7 0 006.89-11.11 68.42 68.42 0 01-10.85-5.18c.91-.67 1.8-1.37 2.66-2.1 20.93 9.8 43.65 9.8 64.33 0 .87.73 1.76 1.43 2.67 2.1a68.68 68.68 0 01-10.87 5.19 77.08 77.08 0 006.89 11.1 105.25 105.25 0 0032.17-16.18c2.65-27.27-4.52-50.9-18.88-71.85zM42.45 65.69c-6.27 0-11.44-5.76-11.44-12.83s5.06-12.84 11.44-12.84 11.55 5.77 11.44 12.84-5.06 12.83-11.44 12.83zm42.24 0c-6.27 0-11.44-5.76-11.44-12.83s5.06-12.84 11.44-12.84 11.55 5.77 11.44 12.84-5.06 12.83-11.44 12.83z"/>
+                </svg>
 
-        <!-- Replace the link below with your actual Discord invite -->
+            </div>
 
-        <a
-            href="https://discord.gg/YOUR_INVITE"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn primary">
-            Join Discord Server →
-        </a>
+            <h3>BHALO NETWORK DISCORD</h3>
 
-    </div>
+            <p>
+                Meet new people, connect with the community,
+                share your experiences and be part of something
+                amazing. We are waiting for you!
+            </p>
 
-    <div class="stats">
+            <a href="https://discord.gg/NfaGdeD5Gq"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                🚀 JOIN DISCORD SERVER
+            </a>
 
-        <div class="stat">
-            <h3>24/7</h3>
-            <p>Community Access</p>
-        </div>
-
-        <div class="stat">
-            <h3>ACTIVE</h3>
-            <p>Community Vibes</p>
-        </div>
-
-        <div class="stat">
-            <h3>ONE</h3>
-            <p>Big Family</p>
         </div>
 
     </div>
@@ -485,68 +781,196 @@ footer span {
 
 <!-- FEATURES -->
 
-<section class="section" id="features">
+<section class="section">
 
-    <div class="section-title">
-        <h2>Why Join Us?</h2>
-        <p>Discover what makes our community special.</p>
+    <div class="section-heading">
+
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2>Explore The Network.</h2>
+
+        <p>
+            Everything that makes our community special.
+        </p>
+
     </div>
 
     <div class="features">
 
         <div class="feature">
             <div class="feature-icon">💬</div>
-            <h3>Active Chat</h3>
-            <p>
-                Connect with members, make friends
-                and enjoy amazing conversations.
-            </p>
+            <h3>Community Chat</h3>
+            <p>Connect, communicate and meet people from different places.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">🎮</div>
-            <h3>Gaming Community</h3>
-            <p>
-                Meet gamers, find teammates
-                and enjoy gaming together.
-            </p>
+            <h3>Gaming</h3>
+            <p>Share gaming experiences and find people to play with.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">🎉</div>
-            <h3>Fun & Events</h3>
-            <p>
-                Enjoy community activities,
-                events and memorable moments.
-            </p>
+            <div class="feature-icon">🎥</div>
+            <h3>Content & Tutorials</h3>
+            <p>Discover helpful videos and useful community content.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">🤝</div>
             <h3>Make Friends</h3>
-            <p>
-                Meet new people and build
-                amazing friendships.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🛡️</div>
-            <h3>Friendly Environment</h3>
-            <p>
-                A welcoming space where members
-                can connect respectfully.
-            </p>
+            <p>Meet new people and build meaningful friendships.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">⚡</div>
-            <h3>Community Energy</h3>
-            <p>
-                Be part of the action and
-                experience the community.
-            </p>
+            <h3>Stay Connected</h3>
+            <p>Follow our social platforms and stay up to date.</p>
         </div>
+
+        <div class="feature">
+            <div class="feature-icon">🌟</div>
+            <h3>Good Vibes</h3>
+            <p>A place to share, explore and enjoy your time together.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW TO GET IP -->
+
+<section class="section ip-section" id="ip">
+
+    <div class="section-heading">
+
+        <div class="section-label">VIDEO TUTORIAL</div>
+
+        <h2>How To Get IP?</h2>
+
+        <p>
+            Need help finding the IP? Watch the tutorial below.
+        </p>
+
+    </div>
+
+    <div class="video-card">
+
+        <div class="video-wrapper">
+
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/jaSWn3tbKUM"
+                title="How to Get IP - BHALO NETWORK"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="video-info">
+
+            <h3>How To Get IP - Complete Tutorial</h3>
+
+            <p>
+                Watch this video to learn how to get the IP.
+                Follow the instructions explained in the tutorial.
+            </p>
+
+            <div class="hero-buttons" style="justify-content:flex-start;margin-top:18px;">
+
+                <a href="https://youtu.be/jaSWn3tbKUM"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
+                    Watch on YouTube ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section class="section" id="socials">
+
+    <div class="section-heading">
+
+        <div class="section-label">FOLLOW OUR JOURNEY</div>
+
+        <h2>Find Us Everywhere.</h2>
+
+        <p>
+            Stay connected with BHALO NETWORK on social media.
+        </p>
+
+    </div>
+
+    <div class="social-grid">
+
+        <a href="https://www.instagram.com/aayanetic"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-card">
+
+            <div class="social-icon">📸</div>
+
+            <h3>Instagram</h3>
+
+            <p>@aayanetic</p>
+
+            <span class="follow">FOLLOW ↗</span>
+
+        </a>
+
+        <a href="https://www.youtube.com/@aayanetic"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-card">
+
+            <div class="social-icon">▶️</div>
+
+            <h3>YouTube</h3>
+
+            <p>@aayanetic</p>
+
+            <span class="follow">SUBSCRIBE ↗</span>
+
+        </a>
+
+        <a href="https://www.tiktok.com/@aayanetic"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-card">
+
+            <div class="social-icon">🎵</div>
+
+            <h3>TikTok</h3>
+
+            <p>@aayanetic</p>
+
+            <span class="follow">FOLLOW ↗</span>
+
+        </a>
+
+        <a href="https://discord.gg/NfaGdeD5Gq"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-card">
+
+            <div class="social-icon">🎮</div>
+
+            <h3>Discord</h3>
+
+            <p>BHALO NETWORK</p>
+
+            <span class="follow">JOIN ↗</span>
+
+        </a>
 
     </div>
 
@@ -556,30 +980,39 @@ footer span {
 
 <section class="section" id="about">
 
-    <div class="section-title">
-        <h2>About BHALO NETWORK</h2>
-        <p>More than a server. It's a community.</p>
+    <div class="section-heading">
+
+        <div class="section-label">WHO WE ARE</div>
+
+        <h2>About BHALO NETWORK.</h2>
+
     </div>
 
-    <div class="about">
+    <div class="about-box">
+
         <p>
-            BHALO NETWORK is a Discord community created
-            for people who love connecting, gaming,
-            chatting and having fun. Our goal is to bring
-            people together and create a friendly place
-            where everyone can feel welcome.
+            BHALO NETWORK is a community built around
+            connecting people, sharing experiences and
+            creating memorable moments.
             <br><br>
-            Come join us and become a part of the family!
+            Whether you want to connect with others,
+            explore tutorials or become part of our
+            Discord community, you are welcome here.
+            <br><br>
+            Join the network. Be part of the community.
         </p>
 
-        <div class="buttons">
-            <a href="https://discord.gg/YOUR_INVITE"
+        <div class="hero-buttons">
+
+            <a href="https://discord.gg/NfaGdeD5Gq"
                target="_blank"
                rel="noopener noreferrer"
-               class="btn primary">
-                Join BHALO NETWORK 🚀
+               class="btn btn-primary">
+                JOIN BHALO NETWORK ↗
             </a>
+
         </div>
+
     </div>
 
 </section>
@@ -587,13 +1020,37 @@ footer span {
 <!-- FOOTER -->
 
 <footer>
+
+    <div class="footer-logo">
+        BHALO <span>NETWORK</span>
+    </div>
+
     <p>
-        © 2026 <span>BHALO NETWORK</span>.
-        All Rights Reserved.
+        Connect. Explore. Be Part Of The Network.
     </p>
-    <p style="margin-top:10px;">
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+
+        <a href="#community">Discord</a>
+
+        <a href="#ip">How to Get IP</a>
+
+        <a href="#socials">Socials</a>
+
+        <a href="#about">About</a>
+
+    </div>
+
+    <p>
+        © 2026 BHALO NETWORK. All Rights Reserved.
+    </p>
+
+    <p style="margin-top:5px;">
         Made with ❤️ for the community.
     </p>
+
 </footer>
 
 </body>
