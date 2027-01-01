@@ -116,14 +116,16 @@
     .brand-badge {
       width: 36px;
       height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--purple-500), #4c1d95);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border: 1px solid rgba(196, 181, 253, 0.35);
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 1.05rem;
       color: #ffffff;
-      box-shadow: 0 0 22px rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.55);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -483,6 +485,16 @@
       font-size: 0.86rem;
     }
 
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -565,11 +577,11 @@
       <div class="container">
         <div class="stats-grid" id="stats-grid">
           <div class="stat-card">
-            <div class="stat-value" id="stat-total">235+</div>
+            <div class="stat-value" id="stat-total">230+</div>
             <div class="stat-label">Total Members</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="stat-online">45+</div>
+            <div class="stat-value" id="stat-online">33+</div>
             <div class="stat-label">Online Members</div>
           </div>
         </div>
@@ -624,6 +636,10 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <span class="brand-badge" id="footer-letter">B</span>
+        <span id="footer-brand-name">BHALO NETWORK</span>
+      </div>
       <p id="footer-text">© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.</p>
     </div>
   </footer>
@@ -636,8 +652,8 @@
       heroSubtitle:
         "A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java & Bedrock crossplay with smooth performance.",
       discordUrl: "https://discord.gg/your-invite",
-      discordInviteCode: "your-invite", // Sirf invite code yahan likhein (e.g. "AbCdEf12")
-      syncIntervalMs: 30000, // Har 30 seconds mein auto-sync
+      discordInviteCode: "your-invite",
+      syncIntervalMs: 30000,
       fallbackTotal: 230,
       fallbackOnline: 33,
       footerText: "© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.",
@@ -664,6 +680,8 @@
 
     document.getElementById("nav-letter").textContent = CONFIG.logoLetter;
     document.getElementById("nav-brand-name").textContent = CONFIG.brandName;
+    document.getElementById("footer-letter").textContent = CONFIG.logoLetter;
+    document.getElementById("footer-brand-name").textContent = CONFIG.brandName;
     document.getElementById("hero-pill-text").textContent = CONFIG.heroPill;
     document.getElementById("hero-subtitle").textContent = CONFIG.heroSubtitle;
     document.getElementById("footer-text").textContent = CONFIG.footerText;
