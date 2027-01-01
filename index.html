@@ -544,7 +544,7 @@
       </ul>
 
       <div style="display:flex;align-items:center;gap:10px;">
-        <a href="#" id="nav-discord-btn" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Join Now ↗</a>
+        <a href="https://discord.gg/NfaGdeD5Gq" id="nav-discord-btn" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Join Now ↗</a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">☰</button>
       </div>
     </nav>
@@ -567,7 +567,7 @@
           A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java &amp; Bedrock crossplay with smooth performance.
         </p>
 
-        <a href="#" id="hero-discord-btn" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <a href="https://discord.gg/NfaGdeD5Gq" id="hero-discord-btn" target="_blank" rel="noopener noreferrer" class="btn-primary">
           Join Our Discord ↗
         </a>
       </div>
@@ -577,15 +577,15 @@
       <div class="container">
         <div class="stats-grid" id="stats-grid">
           <div class="stat-card">
-            <div class="stat-value" id="stat-total">235+</div>
+            <div class="stat-value" id="stat-total">230+</div>
             <div class="stat-label">Total Members</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="stat-online">45+</div>
+            <div class="stat-value" id="stat-online">33+</div>
             <div class="stat-label">Online Members</div>
           </div>
         </div>
-        <p class="sync-note" id="sync-status">Live Discord Sync: Add your invite code in CONFIG.discordInviteCode</p>
+        <p class="sync-note" id="sync-status">Connecting to live Discord server...</p>
       </div>
     </section>
 
@@ -651,8 +651,8 @@
       heroPill: "WELCOME TO BHALO NETWORK • SEASON 4",
       heroSubtitle:
         "A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java & Bedrock crossplay with smooth performance.",
-      discordUrl: "https://discord.gg/your-invite",
-      discordInviteCode: "your-invite",
+      discordUrl: "https://discord.gg/NfaGdeD5Gq",
+      discordInviteCode: "NfaGdeD5Gq",
       syncIntervalMs: 30000,
       fallbackTotal: 230,
       fallbackOnline: 33,
@@ -716,7 +716,7 @@
 
     async function syncMemberCounts() {
       const code = (CONFIG.discordInviteCode || "").trim();
-      if (!code || code === "your-invite") return;
+      if (!code) return;
 
       try {
         const res = await fetch(
