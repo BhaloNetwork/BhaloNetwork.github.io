@@ -287,12 +287,12 @@
       font-size: 0.98rem;
     }
 
-    /* Live Stats: Total, Online, Offline */
+    /* Live Stats: Total & Online */
     .stats-grid {
-      max-width: 960px;
+      max-width: 780px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
@@ -376,7 +376,7 @@
       justify-content: center;
     }
 
-    /* Core Team Layout: Owner on top (larger), Admin & MC Developer below */
+    /* Core Team Layout */
     .owner-row {
       display: flex;
       justify-content: center;
@@ -572,12 +572,8 @@
             <div class="stat-value" id="stat-online">33+</div>
             <div class="stat-label">Online Members</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-offline">197+</div>
-            <div class="stat-label">Offline Members</div>
-          </div>
         </div>
-        <p class="sync-note" id="sync-status">Live Discord Sync: Fallback mode active (set CONFIG.discordInviteCode)</p>
+        <p class="sync-note" id="sync-status">Live Discord Sync: Add your invite code in CONFIG.discordInviteCode</p>
       </div>
     </section>
 
@@ -681,20 +677,16 @@
       a.addEventListener("click", () => navLinks.classList.remove("open"))
     );
 
-    // Real-time Discord Member Sync (Total, Online, Offline)
     const totalEl = document.getElementById("stat-total");
     const onlineEl = document.getElementById("stat-online");
-    const offlineEl = document.getElementById("stat-offline");
     const syncStatusEl = document.getElementById("sync-status");
 
     function applyCounts(total, online, isLive = false) {
       const safeTotal = Math.max(0, Number(total) || 0);
       const safeOnline = Math.max(0, Number(online) || 0);
-      const safeOffline = Math.max(0, safeTotal - safeOnline);
 
       totalEl.textContent = `${safeTotal.toLocaleString()}+`;
       onlineEl.textContent = `${safeOnline.toLocaleString()}+`;
-      offlineEl.textContent = `${safeOffline.toLocaleString()}+`;
 
       if (isLive) {
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -727,7 +719,6 @@
     syncMemberCounts();
     setInterval(syncMemberCounts, CONFIG.syncIntervalMs);
 
-    // Core Team rendering (Owner on top, Admin & MC Developer below)
     function getInitials(name) {
       const clean = (name || "BN").replace(/[^a-zA-Z0-9]/g, "");
       if (clean.length <= 2) return clean.toUpperCase();
@@ -753,7 +744,6 @@
     const subGrid = document.getElementById("staff-sub-grid");
     CONFIG.team.forEach((m) => subGrid.appendChild(createStaffCard(m, false)));
 
-    // Scroll reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -764,7 +754,6 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Floating purple particles
     const canvas = document.getElementById("particles-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
