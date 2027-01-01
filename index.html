@@ -1,12 +1,3 @@
-Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye gaye hain aur code ko sirf proper HTML file / fenced code block mein rakha gaya hai taake upar koi extra text na aaye[cite: 9]:
-
-* **Ranks / Store section** (`#store`, `CONFIG.ranks`, aur navbar `Store` link) hata diya hai[cite: 10].
-* **How to Join** section mein heading **How to Join** rakhi hai, saath mein **"Watch this video to get IP"** text aur aapki YouTube video (`[https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl](https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl)`) embedded aur link ke saath add kar di hai[cite: 11].
-* **Leadership Team** ki jagah naya clean heading **Core Team** rakha hai[cite: 12].
-* **All / Owners / Admins / Developers / Mods** wali filter patti (`#staff-filters`) hata di hai[cite: 12, 13].
-* **FAQ** section (`#faq` aur navbar `FAQ` link) hata diya hai[cite: 9, 14].
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -377,9 +368,55 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       justify-content: center;
     }
 
-    .staff-grid {
+    .team-stack {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .owner-card {
+      background: linear-gradient(145deg, rgba(30, 19, 58, 0.9), rgba(16, 11, 31, 0.9));
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--glow-purple);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .owner-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 46px rgba(139, 92, 246, 0.55);
+    }
+
+    .owner-card .avatar-box {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      border: 2px solid rgba(196, 181, 253, 0.65);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
+      font-size: 1.75rem;
+    }
+
+    .owner-card .staff-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .owner-card .staff-role {
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      margin-bottom: 0;
+    }
+
+    .sub-team-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
@@ -393,7 +430,7 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
     }
 
     .staff-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--border-bright);
       box-shadow: var(--glow-purple);
     }
@@ -436,25 +473,6 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       background: rgba(139, 92, 246, 0.16);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .discord-copy {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      background: rgba(9, 6, 18, 0.7);
-      border: 1px solid rgba(139, 92, 246, 0.18);
-      border-radius: 8px;
-      padding: 4px 9px;
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .discord-copy:hover {
-      color: #ffffff;
-      border-color: var(--purple-400);
     }
 
     footer {
@@ -476,33 +494,6 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       transform: translateY(0);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--bg-surface);
-      border: 1px solid var(--purple-400);
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--glow-purple);
-      transform: translateY(80px);
-      opacity: 0;
-      transition: all 0.28s ease;
-      z-index: 120;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    @media (max-width: 960px) {
-      .staff-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
     @media (max-width: 720px) {
       .nav-links {
         display: none;
@@ -519,7 +510,7 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       }
       .nav-links.open { display: flex; }
       .mobile-toggle { display: inline-block; }
-      .stats-grid, .staff-grid { grid-template-columns: 1fr; }
+      .stats-grid, .sub-team-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -537,7 +528,7 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#join">How to Join</a></li>
-        <li><a href="#staff">Staff</a></li>
+        <li><a href="#staff">Core Team</a></li>
       </ul>
 
       <div style="display:flex;align-items:center;gap:10px;">
@@ -616,7 +607,7 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
           <p class="section-desc">Meet the team managing BHALO NETWORK.</p>
         </div>
 
-        <div class="staff-grid" id="staff-grid"></div>
+        <div class="team-stack" id="team-stack"></div>
       </div>
     </section>
   </main>
@@ -627,9 +618,35 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
     </div>
   </footer>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
-
   <script>
+    const AAYANETIC_PFP_DATA_URI =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="65%" stop-color="#0b1e5e"/>
+              <stop offset="100%" stop-color="#050b24"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="240" fill="url(#bg)"/>
+          <path d="M52 240 C58 182, 86 164, 120 164 C154 164, 182 182, 188 240 Z" fill="#181a20" stroke="#2563eb" stroke-width="3"/>
+          <rect x="92" y="176" width="12" height="64" rx="4" fill="#3b82f6"/>
+          <rect x="136" y="176" width="12" height="64" rx="4" fill="#2563eb"/>
+          <circle cx="120" cy="112" r="42" fill="#e6edf8" stroke="#2563eb" stroke-width="3"/>
+          <path d="M76 106 C74 62, 106 38, 138 42 C164 45, 176 72, 168 104 C154 90, 136 86, 118 92 C102 97, 88 102, 76 106 Z" fill="#4b3525" stroke="#2563eb" stroke-width="2.5"/>
+          <rect x="86" y="96" width="28" height="16" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+          <rect x="122" y="96" width="28" height="16" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+          <line x1="114" y1="103" x2="122" y2="103" stroke="#60a5fa" stroke-width="2.5"/>
+          <path d="M110 132 Q120 137 130 132" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="66" y="84" width="16" height="44" rx="8" fill="#22252f" stroke="#3b82f6" stroke-width="2.5"/>
+          <rect x="158" y="84" width="16" height="44" rx="8" fill="#22252f" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M74 84 C74 44, 166 44, 166 84" fill="none" stroke="#2c303d" stroke-width="8"/>
+          <polygon points="72,88 86,70 86,92" fill="#3b82f6"/>
+        </svg>`
+      );
+
     const CONFIG = {
       brandName: "BHALO NETWORK",
       logoLetter: "B",
@@ -646,50 +663,28 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
         { label: "Online Members", value: 33, suffix: "+" }
       ],
 
-      staff: [
+      owner: {
+        name: "aayanetic",
+        role: "Owner",
+        avatarUrl: AAYANETIC_PFP_DATA_URI,
+        mcUsername: "aayanetic"
+      },
+
+      teamBelowOwner: [
         {
-          name: "BhaloOwner",
-          role: "Founder / Owner",
+          name: "abdul_playz",
+          role: "Admin",
           avatarUrl: "",
-          mcUsername: "",
-          discord: "bhaloowner"
+          mcUsername: "abdul_playz"
         },
         {
-          name: "AryanDev",
-          role: "Lead Developer",
+          name: "ak playz",
+          role: "MC Developer",
           avatarUrl: "",
-          mcUsername: "",
-          discord: "aryandev"
-        },
-        {
-          name: "ZainAdmin",
-          role: "Network Admin",
-          avatarUrl: "",
-          mcUsername: "",
-          discord: "zainadmin"
-        },
-        {
-          name: "ShadowMod",
-          role: "Head Moderator",
-          avatarUrl: "",
-          mcUsername: "",
-          discord: "shadowmod"
+          mcUsername: "ak playz"
         }
       ]
     };
-
-    const toastEl = document.getElementById("toast");
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
-    }
-
-    function copyText(text, label = "Copied!") {
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showToast(`${label}: ${text}`);
-    }
 
     document.getElementById("nav-letter").textContent = CONFIG.logoLetter;
     document.getElementById("nav-brand-name").textContent = CONFIG.brandName;
@@ -733,45 +728,52 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
       });
     }
 
-    const staffGrid = document.getElementById("staff-grid");
+    const teamStack = document.getElementById("team-stack");
     function getInitials(name) {
       const clean = (name || "BN").replace(/[^a-zA-Z0-9]/g, "");
       if (clean.length <= 2) return clean.toUpperCase();
       return (clean[0] + clean[clean.length - 1]).toUpperCase();
     }
 
-    function renderStaff() {
-      staffGrid.innerHTML = "";
-      CONFIG.staff.forEach((m) => {
-        const imgSrc =
-          m.avatarUrl && m.avatarUrl.trim()
-            ? m.avatarUrl.trim()
-            : m.mcUsername && m.mcUsername.trim()
-            ? `https://mc-heads.net/avatar/${encodeURIComponent(m.mcUsername.trim())}/120`
-            : "";
-
-        const card = document.createElement("div");
-        card.className = "staff-card";
-        card.innerHTML = `
-          <div class="avatar-box">
-            ${
-              imgSrc
-                ? `<img src="${imgSrc}" alt="${m.name}" onerror="this.parentElement.textContent='${getInitials(m.name)}'" />`
-                : getInitials(m.name)
-            }
-          </div>
-          <div class="staff-name">${m.name}</div>
-          <div class="staff-role">${m.role}</div><br/>
-          <button class="discord-copy" title="Copy Discord">Discord: ${m.discord}</button>
-        `;
-        card.querySelector(".discord-copy").addEventListener("click", () => {
-          copyText(m.discord, "Copied Discord");
-        });
-        staffGrid.appendChild(card);
-      });
+    function resolveAvatar(member) {
+      if (member.avatarUrl && member.avatarUrl.trim()) return member.avatarUrl.trim();
+      if (member.mcUsername && member.mcUsername.trim()) {
+        return `https://mc-heads.net/avatar/${encodeURIComponent(member.mcUsername.trim())}/120`;
+      }
+      return "";
     }
 
-    renderStaff();
+    function buildMemberCard(member, extraClass = "") {
+      const card = document.createElement("div");
+      card.className = `staff-card ${extraClass}`.trim();
+      const imgSrc = resolveAvatar(member);
+      card.innerHTML = `
+        <div class="avatar-box">
+          ${
+            imgSrc
+              ? `<img src="${imgSrc}" alt="${member.name}" onerror="this.parentElement.textContent='${getInitials(member.name)}'" />`
+              : getInitials(member.name)
+          }
+        </div>
+        <div class="staff-name">${member.name}</div>
+        <div class="staff-role">${member.role}</div>
+      `;
+      return card;
+    }
+
+    function renderTeam() {
+      teamStack.innerHTML = "";
+      teamStack.appendChild(buildMemberCard(CONFIG.owner, "owner-card"));
+
+      const subGrid = document.createElement("div");
+      subGrid.className = "sub-team-grid";
+      CONFIG.teamBelowOwner.forEach((m) => {
+        subGrid.appendChild(buildMemberCard(m));
+      });
+      teamStack.appendChild(subGrid);
+    }
+
+    renderTeam();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -835,4 +837,3 @@ Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye
   </script>
 </body>
 </html>
-```
