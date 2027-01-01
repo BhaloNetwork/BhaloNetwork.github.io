@@ -287,12 +287,12 @@
       font-size: 0.98rem;
     }
 
-    /* Live Stats */
+    /* Live Stats: Total, Online, Offline */
     .stats-grid {
-      max-width: 780px;
+      max-width: 960px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
@@ -324,6 +324,13 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       font-weight: 500;
+    }
+
+    .sync-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 14px;
     }
 
     /* How to Join Video */
@@ -565,7 +572,12 @@
             <div class="stat-value" id="stat-online">33+</div>
             <div class="stat-label">Online Members</div>
           </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-offline">197+</div>
+            <div class="stat-label">Offline Members</div>
+          </div>
         </div>
+        <p class="sync-note" id="sync-status">Live Discord Sync: Fallback mode active (set CONFIG.discordInviteCode)</p>
       </div>
     </section>
 
@@ -628,8 +640,8 @@
       heroSubtitle:
         "A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java & Bedrock crossplay with smooth performance.",
       discordUrl: "https://discord.gg/your-invite",
-      discordInviteCode: "your-invite", // Sirf apna invite code yahan likhein (e.g. "AbCdEf12")
-      syncIntervalMs: 45000, // Har 45 seconds mein auto-sync
+      discordInviteCode: "your-invite", // Sirf invite code yahan likhein (e.g. "AbCdEf12")
+      syncIntervalMs: 30000, // Har 30 seconds mein auto-sync
       fallbackTotal: 230,
       fallbackOnline: 33,
       footerText: "© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.",
@@ -642,12 +654,12 @@
 
       team: [
         {
-          name: "Admin",
+          name: "adminstrike",
           role: "ADMIN",
           avatarUrl: ""
         },
         {
-          name: "MC Developer",
+          name: "lunatic",
           role: "MC DEVELOPER",
           avatarUrl: ""
         }
@@ -669,12 +681,28 @@
       a.addEventListener("click", () => navLinks.classList.remove("open"))
     );
 
-    // Real-time Discord Member Sync
+    // Real-time Discord Member Sync (Total, Online, Offline)
     const totalEl = document.getElementById("stat-total");
     const onlineEl = document.getElementById("stat-online");
+    const offlineEl = document.getElementById("stat-offline");
+    const syncStatusEl = document.getElementById("sync-status");
 
-    totalEl.textContent = `${CONFIG.fallbackTotal}+`;
-    onlineEl.textContent = `${CONFIG.fallbackOnline}+`;
+    function applyCounts(total, online, isLive = false) {
+      const safeTotal = Math.max(0, Number(total) || 0);
+      const safeOnline = Math.max(0, Number(online) || 0);
+      const safeOffline = Math.max(0, safeTotal - safeOnline);
+
+      totalEl.textContent = `${safeTotal.toLocaleString()}+`;
+      onlineEl.textContent = `${safeOnline.toLocaleString()}+`;
+      offlineEl.textContent = `${safeOffline.toLocaleString()}+`;
+
+      if (isLive) {
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        syncStatusEl.textContent = `Live Discord Sync active • Last updated: ${timeStr}`;
+      }
+    }
+
+    applyCounts(CONFIG.fallbackTotal, CONFIG.fallbackOnline, false);
 
     async function syncMemberCounts() {
       const code = (CONFIG.discordInviteCode || "").trim();
@@ -685,17 +713,14 @@
           `https://discord.com/api/v10/invites/${encodeURIComponent(code)}?with_counts=true`,
           { cache: "no-store" }
         );
-        if (!res.ok) return;
+        if (!res.ok) throw new Error("HTTP error");
         const data = await res.json();
 
-        if (typeof data.approximate_member_count === "number") {
-          totalEl.textContent = `${data.approximate_member_count.toLocaleString()}+`;
-        }
-        if (typeof data.approximate_presence_count === "number") {
-          onlineEl.textContent = `${data.approximate_presence_count.toLocaleString()}+`;
+        if (typeof data.approximate_member_count === "number" && typeof data.approximate_presence_count === "number") {
+          applyCounts(data.approximate_member_count, data.approximate_presence_count, true);
         }
       } catch (_) {
-        // Fallback numbers remain visible if network/API is unreachable
+        syncStatusEl.textContent = "Live Discord Sync unavailable (CORS/network) • Showing fallback counts";
       }
     }
 
