@@ -1,3 +1,13 @@
+Yeh raha poora, ready-to-use `index.html` code **BHALO NETWORK** ke liye jismein saari final cheezein aur **Real-Time Discord Sync** ek saath add kar di gayi hain:
+
+* **Deep Obsidian-Violet Theme** with animated floating particles
+* **Live Stats (Real-Time Sync):** `Total Members` (`230+` fallback) aur `Online Members` (`33+` fallback) har 45 seconds mein Discord invite API se auto-sync honge
+* **How to Join:** **"Watch this video to get IP"** aur embedded YouTube video
+* **Core Team:** **aayanetic** (Owner) ka bada featured card sabse upar (profile pic ke liye `channels4_profile.jpg` lagaya hai), phir neeche **Admin** aur **MC Developer** cards — Discord usernames hata diye gaye hain
+
+Bas is code ko `index.html` ke naam se save karein (aur `channels4_profile.jpg` usi folder mein rakhein), aur `<script>` ke top par `CONFIG.discordInviteCode` mein apna Discord invite code daal dein:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,17 +23,16 @@
       --bg-surface: #120d21;
       --bg-card: rgba(20, 14, 38, 0.78);
       --border-subtle: rgba(139, 92, 246, 0.2);
-      --border-bright: rgba(167, 139, 250, 0.5);
+      --border-bright: rgba(167, 139, 250, 0.55);
       --text-main: #f5f3ff;
       --text-muted: #a79ec7;
       --purple-500: #8b5cf6;
       --purple-600: #7c3aed;
       --purple-400: #a78bfa;
       --purple-300: #c4b5fd;
-      --glow-purple: 0 0 35px rgba(124, 58, 237, 0.45);
+      --glow-purple: 0 0 38px rgba(124, 58, 237, 0.45);
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
@@ -288,6 +297,7 @@
       font-size: 0.98rem;
     }
 
+    /* Live Stats */
     .stats-grid {
       max-width: 780px;
       margin: 0 auto;
@@ -300,7 +310,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 26px 22px;
+      padding: 28px 22px;
       text-align: center;
       backdrop-filter: blur(12px);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -314,7 +324,7 @@
 
     .stat-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 4px;
@@ -322,10 +332,11 @@
 
     .stat-label {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
+    /* How to Join Video */
     .video-box {
       max-width: 780px;
       margin: 0 auto;
@@ -368,53 +379,16 @@
       justify-content: center;
     }
 
-    .team-stack {
-      max-width: 780px;
-      margin: 0 auto;
+    /* Core Team Layout: Owner on top (larger), Admin & MC Developer below */
+    .owner-row {
       display: flex;
-      flex-direction: column;
-      gap: 22px;
+      justify-content: center;
+      margin-bottom: 24px;
     }
 
-    .owner-card {
-      background: linear-gradient(145deg, rgba(30, 19, 58, 0.9), rgba(16, 11, 31, 0.9));
-      border: 1px solid var(--border-bright);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: var(--glow-purple);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .owner-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 46px rgba(139, 92, 246, 0.55);
-    }
-
-    .owner-card .avatar-box {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 18px;
-      border-radius: 24px;
-      border: 2px solid rgba(196, 181, 253, 0.65);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
-      font-size: 1.75rem;
-    }
-
-    .owner-card .staff-name {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .owner-card .staff-role {
-      font-size: 0.78rem;
-      padding: 5px 14px;
-      margin-bottom: 0;
-    }
-
-    .sub-team-grid {
+    .staff-sub-grid {
+      max-width: 720px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
@@ -424,30 +398,47 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
+      padding: 28px 22px;
       text-align: center;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .staff-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--border-bright);
       box-shadow: var(--glow-purple);
     }
 
+    .staff-card.owner-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 36px 28px;
+      border-color: var(--border-bright);
+      box-shadow: 0 0 36px rgba(124, 58, 237, 0.28);
+    }
+
     .avatar-box {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       margin: 0 auto 14px;
-      border-radius: 20px;
+      border-radius: 18px;
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(76, 29, 149, 0.28));
       border: 1px solid rgba(167, 139, 250, 0.4);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: var(--purple-300);
       overflow: hidden;
+    }
+
+    .owner-card .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      border: 2px solid var(--purple-400);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
+      margin-bottom: 18px;
     }
 
     .avatar-box img {
@@ -458,21 +449,33 @@
     }
 
     .staff-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .owner-card .staff-name {
+      font-size: 1.5rem;
     }
 
     .staff-role {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--purple-300);
-      background: rgba(139, 92, 246, 0.16);
-      padding: 4px 10px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      padding: 5px 12px;
       border-radius: 999px;
+    }
+
+    .owner-card .staff-role {
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      background: rgba(124, 58, 237, 0.32);
+      color: #ffffff;
     }
 
     footer {
@@ -510,7 +513,7 @@
       }
       .nav-links.open { display: flex; }
       .mobile-toggle { display: inline-block; }
-      .stats-grid, .sub-team-grid { grid-template-columns: 1fr; }
+      .stats-grid, .staff-sub-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -563,7 +566,16 @@
 
     <section class="reveal">
       <div class="container">
-        <div class="stats-grid" id="stats-grid"></div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total">230+</div>
+            <div class="stat-label">Total Members</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-online">33+</div>
+            <div class="stat-label">Online Members</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -578,7 +590,6 @@
           <p class="video-prompt">Watch this video to get IP</p>
           <div class="video-frame-wrap">
             <iframe
-              id="join-video-iframe"
               src="https://www.youtube.com/embed/jaSWn3tbKUM"
               title="How to Join BHALO NETWORK"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -607,7 +618,8 @@
           <p class="section-desc">Meet the team managing BHALO NETWORK.</p>
         </div>
 
-        <div class="team-stack" id="team-stack"></div>
+        <div class="owner-row" id="owner-row"></div>
+        <div class="staff-sub-grid" id="staff-sub-grid"></div>
       </div>
     </section>
   </main>
@@ -619,127 +631,35 @@
   </footer>
 
   <script>
-    const AAYANETIC_PFP_DATA_URI =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-          <defs>
-            <radialGradient id="bg" cx="50%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#1d4ed8"/>
-              <stop offset="65%" stop-color="#0b1e5e"/>
-              <stop offset="100%" stop-color="#050b24"/>
-            </radialGradient>
-          </defs>
-          <rect width="240" height="240" fill="url(#bg)"/>
-          <path d="M52 240 C58 182, 86 164, 120 164 C154 164, 182 182, 188 240 Z" fill="#181a20" stroke="#2563eb" stroke-width="3"/>
-          <rect x="92" y="176" width="12" height="64" rx="4" fill="#3b82f6"/>
-          <rect x="136" y="176" width="12" height="64" rx="4" fill="#2563eb"/>
-          <circle cx="120" cy="112" r="42" fill="#e6edf8" stroke="#2563eb" stroke-width="3"/>
-          <path d="M76 106 C74 62, 106 38, 138 42 C164 45, 176 72, 168 104 C154 90, 136 86, 118 92 C102 97, 88 102, 76 106 Z" fill="#4b3525" stroke="#2563eb" stroke-width="2.5"/>
-          <rect x="86" y="96" width="28" height="16" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
-          <rect x="122" y="96" width="28" height="16" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
-          <line x1="114" y1="103" x2="122" y2="103" stroke="#60a5fa" stroke-width="2.5"/>
-          <path d="M110 132 Q120 137 130 132" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="66" y="84" width="16" height="44" rx="8" fill="#22252f" stroke="#3b82f6" stroke-width="2.5"/>
-          <rect x="158" y="84" width="16" height="44" rx="8" fill="#22252f" stroke="#3b82f6" stroke-width="2.5"/>
-          <path d="M74 84 C74 44, 166 44, 166 84" fill="none" stroke="#2c303d" stroke-width="8"/>
-          <polygon points="72,88 86,70 86,92" fill="#3b82f6"/>
-        </svg>`
-      );
-
-    const LUNATIC_PFP_DATA_URI =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-          <defs>
-            <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse">
-              <rect width="8" height="8" fill="#d8d8d8"/>
-              <rect x="8" width="8" height="8" fill="#b4b4b4"/>
-              <rect y="8" width="8" height="8" fill="#b4b4b4"/>
-              <rect x="8" y="8" width="8" height="8" fill="#d8d8d8"/>
-            </pattern>
-            <radialGradient id="glow" cx="56%" cy="54%" r="12%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="35%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="240" height="240" fill="url(#chk)"/>
-          <path d="M58 62 C64 24, 166 20, 174 58 C178 78, 152 84, 126 78 C98 72, 54 84, 58 62 Z" fill="#1f1e24" stroke="#141318" stroke-width="5"/>
-          <path d="M76 74 C66 98, 68 128, 86 146 C96 156, 108 178, 112 204 L168 196 C164 166, 172 132, 168 100 C164 72, 134 58, 96 66 Z" fill="#9ea3b8"/>
-          <path d="M72 72 C62 96, 60 124, 72 146 C80 160, 86 178, 88 202 L106 200 C102 174, 96 154, 88 138 C78 118, 82 94, 92 78 Z" fill="#232229"/>
-          <path d="M126 112 C132 106, 146 106, 152 114 C146 120, 134 120, 126 112 Z" fill="#17161c"/>
-          <circle cx="139" cy="114" r="20" fill="url(#glow)"/>
-          <polygon points="139,104 142,111 149,114 142,117 139,124 136,117 129,114 136,111" fill="#ffffff"/>
-          <path d="M122 146 C128 148, 136 146, 142 142" fill="none" stroke="#26252e" stroke-width="3" stroke-linecap="round"/>
-          <path d="M98 164 C104 176, 110 190, 114 206" fill="none" stroke="#1d1c22" stroke-width="3.5" stroke-linecap="round"/>
-        </svg>`
-      );
-
-    const ADMINSTRIKE_PFP_DATA_URI =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-          <defs>
-            <radialGradient id="aura" cx="50%" cy="46%" r="52%">
-              <stop offset="0%" stop-color="#9333ea" stop-opacity="0.75"/>
-              <stop offset="65%" stop-color="#4c1d95" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#090612" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="240" height="240" fill="#090612"/>
-          <circle cx="120" cy="116" r="96" fill="url(#aura)"/>
-          <circle cx="120" cy="116" r="78" fill="none" stroke="#a855f7" stroke-width="4" stroke-dasharray="28 12"/>
-          <polygon points="62,68 82,42 104,58 120,36 136,58 158,42 178,68 172,96 68,96" fill="#17151f" stroke="#9333ea" stroke-width="3"/>
-          <rect x="74" y="64" width="18" height="14" fill="#9333ea"/>
-          <rect x="111" y="56" width="18" height="14" fill="#a855f7"/>
-          <rect x="148" y="64" width="18" height="14" fill="#9333ea"/>
-          <rect x="76" y="88" width="88" height="72" rx="6" fill="#d8b4a0"/>
-          <path d="M74 86 H166 V118 H144 V108 H96 V118 H74 Z" fill="#17151f"/>
-          <rect x="92" y="114" width="20" height="12" rx="2" fill="#c084fc"/>
-          <rect x="128" y="114" width="20" height="12" rx="2" fill="#c084fc"/>
-          <rect x="114" y="138" width="12" height="6" fill="#3b261d"/>
-          <path d="M52 240 L68 164 L172 164 L188 240 Z" fill="#15141c"/>
-          <polygon points="104,164 136,164 120,184" fill="#f8fafc"/>
-          <rect x="113" y="182" width="14" height="58" rx="3" fill="#6b21a8"/>
-        </svg>`
-      );
-
     const CONFIG = {
       brandName: "BHALO NETWORK",
       logoLetter: "B",
       heroPill: "WELCOME TO BHALO NETWORK • SEASON 4",
       heroSubtitle:
         "A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java & Bedrock crossplay with smooth performance.",
-      joinVideoUrl: "https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl",
-      joinVideoEmbed: "https://www.youtube.com/embed/jaSWn3tbKUM",
       discordUrl: "https://discord.gg/your-invite",
+      discordInviteCode: "your-invite", // Sirf apna invite code yahan likhein (e.g. "AbCdEf12")
+      syncIntervalMs: 45000, // Har 45 seconds mein auto-sync
+      fallbackTotal: 230,
+      fallbackOnline: 33,
       footerText: "© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.",
-
-      stats: [
-        { label: "Total Members", value: 230, suffix: "+" },
-        { label: "Online Members", value: 33, suffix: "+" }
-      ],
 
       owner: {
         name: "aayanetic",
-        role: "Owner",
-        avatarUrl: AAYANETIC_PFP_DATA_URI,
-        mcUsername: "aayanetic"
+        role: "OWNER",
+        avatarUrl: "channels4_profile.jpg"
       },
 
-      teamBelowOwner: [
+      team: [
         {
-          name: "adminstrike",
-          role: "Admin",
-          avatarUrl: ADMINSTRIKE_PFP_DATA_URI,
-          mcUsername: "adminstrike"
+          name: "Admin",
+          role: "ADMIN",
+          avatarUrl: ""
         },
         {
-          name: "lunatic",
-          role: "MC Developer",
-          avatarUrl: LUNATIC_PFP_DATA_URI,
-          mcUsername: "lunatic"
+          name: "MC Developer",
+          role: "MC DEVELOPER",
+          avatarUrl: ""
         }
       ]
     };
@@ -759,93 +679,77 @@
       a.addEventListener("click", () => navLinks.classList.remove("open"))
     );
 
-    const statsGrid = document.getElementById("stats-grid");
-    CONFIG.stats.forEach((s, i) => {
-      const card = document.createElement("div");
-      card.className = "stat-card";
-      card.innerHTML = `<div class="stat-value" id="stat-${i}">0${s.suffix || ""}</div><div class="stat-label">${s.label}</div>`;
-      statsGrid.appendChild(card);
-    });
+    // Real-time Discord Member Sync
+    const totalEl = document.getElementById("stat-total");
+    const onlineEl = document.getElementById("stat-online");
 
-    let statsAnimated = false;
-    function animateStats() {
-      if (statsAnimated) return;
-      statsAnimated = true;
-      CONFIG.stats.forEach((s, i) => {
-        const el = document.getElementById(`stat-${i}`);
-        const duration = 1200;
-        const start = performance.now();
-        function frame(now) {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const current = s.value * eased;
-          el.textContent = `${Math.floor(current).toLocaleString()}${s.suffix || ""}`;
-          if (p < 1) requestAnimationFrame(frame);
+    totalEl.textContent = `${CONFIG.fallbackTotal}+`;
+    onlineEl.textContent = `${CONFIG.fallbackOnline}+`;
+
+    async function syncMemberCounts() {
+      const code = (CONFIG.discordInviteCode || "").trim();
+      if (!code || code === "your-invite") return;
+
+      try {
+        const res = await fetch(
+          `https://discord.com/api/v10/invites/${encodeURIComponent(code)}?with_counts=true`,
+          { cache: "no-store" }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (typeof data.approximate_member_count === "number") {
+          totalEl.textContent = `${data.approximate_member_count.toLocaleString()}+`;
         }
-        requestAnimationFrame(frame);
-      });
+        if (typeof data.approximate_presence_count === "number") {
+          onlineEl.textContent = `${data.approximate_presence_count.toLocaleString()}+`;
+        }
+      } catch (_) {
+        // Fallback numbers remain visible if network/API is unreachable
+      }
     }
 
-    const teamStack = document.getElementById("team-stack");
+    syncMemberCounts();
+    setInterval(syncMemberCounts, CONFIG.syncIntervalMs);
+
+    // Core Team rendering (Owner on top, Admin & MC Developer below)
     function getInitials(name) {
       const clean = (name || "BN").replace(/[^a-zA-Z0-9]/g, "");
       if (clean.length <= 2) return clean.toUpperCase();
       return (clean[0] + clean[clean.length - 1]).toUpperCase();
     }
 
-    function resolveAvatar(member) {
-      if (member.avatarUrl && member.avatarUrl.trim()) return member.avatarUrl.trim();
-      if (member.mcUsername && member.mcUsername.trim()) {
-        return `https://mc-heads.net/avatar/${encodeURIComponent(member.mcUsername.trim())}/120`;
-      }
-      return "";
-    }
-
-    function buildMemberCard(member, extraClass = "") {
+    function createStaffCard(member, isOwner = false) {
       const card = document.createElement("div");
-      card.className = `staff-card ${extraClass}`.trim();
-      const imgSrc = resolveAvatar(member);
+      card.className = isOwner ? "staff-card owner-card" : "staff-card";
+      const avatarHtml = member.avatarUrl
+        ? `<img src="${member.avatarUrl}" alt="${member.name}" onerror="this.parentElement.textContent='${getInitials(member.name)}'" />`
+        : getInitials(member.name);
+
       card.innerHTML = `
-        <div class="avatar-box">
-          ${
-            imgSrc
-              ? `<img src="${imgSrc}" alt="${member.name}" onerror="this.parentElement.textContent='${getInitials(member.name)}'" />`
-              : getInitials(member.name)
-          }
-        </div>
+        <div class="avatar-box">${avatarHtml}</div>
         <div class="staff-name">${member.name}</div>
         <div class="staff-role">${member.role}</div>
       `;
       return card;
     }
 
-    function renderTeam() {
-      teamStack.innerHTML = "";
-      teamStack.appendChild(buildMemberCard(CONFIG.owner, "owner-card"));
+    document.getElementById("owner-row").appendChild(createStaffCard(CONFIG.owner, true));
+    const subGrid = document.getElementById("staff-sub-grid");
+    CONFIG.team.forEach((m) => subGrid.appendChild(createStaffCard(m, false)));
 
-      const subGrid = document.createElement("div");
-      subGrid.className = "sub-team-grid";
-      CONFIG.teamBelowOwner.forEach((m) => {
-        subGrid.appendChild(buildMemberCard(m));
-      });
-      teamStack.appendChild(subGrid);
-    }
-
-    renderTeam();
-
+    // Scroll reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            if (entry.target.querySelector("#stats-grid")) animateStats();
-          }
+          if (entry.isIntersecting) entry.target.classList.add("visible");
         });
       },
       { threshold: 0.12 }
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
+    // Floating purple particles
     const canvas = document.getElementById("particles-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -895,3 +799,6 @@
   </script>
 </body>
 </html>
+```
+
+Agar aapko **Admin** aur **MC Developer** ke asli naam ya unki profile pics bhi add karni hon, to bas bata dein!
