@@ -51,7 +51,6 @@
       line-height: 1.6;
     }
 
-    /* Subtle grid & particle canvas */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -81,7 +80,6 @@
       padding: 0 24px;
     }
 
-    /* Navbar */
     header {
       position: sticky;
       top: 14px;
@@ -214,7 +212,6 @@
       cursor: pointer;
     }
 
-    /* Hero Section */
     .hero {
       min-height: calc(100vh - 96px);
       display: flex;
@@ -283,7 +280,6 @@
       margin: 0 auto 32px;
     }
 
-    /* Sections */
     section {
       padding: 84px 0;
     }
@@ -315,7 +311,6 @@
       font-size: 0.98rem;
     }
 
-    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -352,7 +347,6 @@
       font-weight: 500;
     }
 
-    /* Game Modes */
     .modes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -438,7 +432,6 @@
       border-top: 1px solid rgba(139, 92, 246, 0.14);
     }
 
-    /* Store / Ranks */
     .billing-toggle {
       display: inline-flex;
       align-items: center;
@@ -524,7 +517,6 @@
       margin-right: 9px;
     }
 
-    /* How to Join */
     .join-box {
       max-width: 780px;
       margin: 0 auto;
@@ -605,7 +597,6 @@
       border: 1px solid rgba(167, 139, 250, 0.25);
     }
 
-    /* Staff Section */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -713,7 +704,6 @@
       border-color: var(--purple-400);
     }
 
-    /* FAQ */
     .faq-list {
       max-width: 780px;
       margin: 0 auto;
@@ -768,7 +758,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 36px 0;
@@ -777,7 +766,6 @@
       font-size: 0.86rem;
     }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -789,7 +777,6 @@
       transform: translateY(0);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -816,7 +803,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -893,7 +879,6 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <section id="home" class="hero">
       <div class="container">
         <div class="pill-badge">
@@ -916,14 +901,12 @@
       </div>
     </section>
 
-    <!-- Stats -->
     <section class="reveal">
       <div class="container">
         <div class="stats-grid" id="stats-grid"></div>
       </div>
     </section>
 
-    <!-- Game Modes -->
     <section id="modes" class="reveal">
       <div class="container">
         <div class="section-head">
@@ -935,7 +918,6 @@
       </div>
     </section>
 
-    <!-- Store / Ranks -->
     <section id="store" class="reveal">
       <div class="container">
         <div class="section-head">
@@ -951,7 +933,6 @@
       </div>
     </section>
 
-    <!-- How to Join -->
     <section id="join" class="reveal">
       <div class="container">
         <div class="section-head">
@@ -969,7 +950,6 @@
       </div>
     </section>
 
-    <!-- Leadership / Staff -->
     <section id="staff" class="reveal">
       <div class="container">
         <div class="section-head">
@@ -983,7 +963,6 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="reveal">
       <div class="container">
         <div class="section-head">
@@ -1001,7 +980,6 @@
     </div>
   </footer>
 
-  <!-- Rank Preview Modal -->
   <div class="modal-backdrop" id="rank-modal">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -1032,8 +1010,8 @@
       footerText: "© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.",
 
       stats: [
-        { label: "Players Online", value: 1248, suffix: "" },
-        { label: "Total Registered", value: 48500, suffix: "+" },
+        { label: "Players Online", value: 33, suffix: "+" },
+        { label: "Total Registered", value: 230, suffix: "+" },
         { label: "Game Modes", value: 6, suffix: "" },
         { label: "Uptime", value: 99.9, suffix: "%", decimals: 1 }
       ],
@@ -1115,7 +1093,6 @@
         }
       ],
 
-      // Default staff list — swap avatarUrl or mcUsername whenever ready
       staff: [
         {
           name: "BhaloOwner",
@@ -1180,7 +1157,6 @@
       showToast(`${label}: ${text}`);
     }
 
-    // Apply brand & links
     document.getElementById("nav-letter").textContent = CONFIG.logoLetter;
     document.getElementById("nav-brand-name").textContent = CONFIG.brandName;
     document.getElementById("hero-pill-text").textContent = CONFIG.heroPill;
@@ -1190,7 +1166,6 @@
     document.getElementById("hero-discord-btn").href = CONFIG.discordUrl;
     document.getElementById("modal-discord-link").href = CONFIG.discordUrl;
 
-    // Mobile nav
     const mobileToggle = document.getElementById("mobile-toggle");
     const navLinks = document.getElementById("nav-links");
     mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
@@ -1198,7 +1173,6 @@
       a.addEventListener("click", () => navLinks.classList.remove("open"))
     );
 
-    // Stats
     const statsGrid = document.getElementById("stats-grid");
     CONFIG.stats.forEach((s, i) => {
       const card = document.createElement("div");
@@ -1229,7 +1203,6 @@
       });
     }
 
-    // Modes + 3D tilt
     const modesGrid = document.getElementById("modes-grid");
     CONFIG.modes.forEach((m) => {
       const card = document.createElement("div");
@@ -1262,7 +1235,6 @@
       modesGrid.appendChild(card);
     });
 
-    // Store / Ranks
     let billingCycle = "monthly";
     const ranksGrid = document.getElementById("ranks-grid");
     const btnMonthly = document.getElementById("btn-monthly");
@@ -1316,7 +1288,6 @@
 
     renderRanks();
 
-    // How to Join
     let platform = "java";
     const joinStepsEl = document.getElementById("join-steps");
     const tabJava = document.getElementById("tab-java");
@@ -1371,7 +1342,6 @@
 
     renderJoinSteps();
 
-    // Staff Section with category filters & initials/avatar fallback
     const staffFilters = document.getElementById("staff-filters");
     const staffGrid = document.getElementById("staff-grid");
     const categories = ["All", "Owners", "Admins", "Developers", "Mods"];
@@ -1437,7 +1407,6 @@
     renderFilters();
     renderStaff();
 
-    // FAQ
     const faqList = document.getElementById("faq-list");
     CONFIG.faqs.forEach((item, idx) => {
       const div = document.createElement("div");
@@ -1453,7 +1422,6 @@
       faqList.appendChild(div);
     });
 
-    // Scroll reveal + stats trigger
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1467,7 +1435,6 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Floating purple particles
     const canvas = document.getElementById("particles-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
