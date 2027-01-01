@@ -1,6 +1,10 @@
-Confirmed — **Game Modes** section (`#modes`, `CONFIG.modes`, and navbar `Game Modes` link) properly hata diya hai, aur stats mein **Total Members** (`230+`) aur **Online Members** (`33+`) wahi rakhe hain.
+Samajh gaya—yeh raha updated `index.html` jismein aapke saare changes kar diye gaye hain aur code ko sirf proper HTML file / fenced code block mein rakha gaya hai taake upar koi extra text na aaye[cite: 9]:
 
-Yeh raha poora updated HTML code:
+* **Ranks / Store section** (`#store`, `CONFIG.ranks`, aur navbar `Store` link) hata diya hai[cite: 10].
+* **How to Join** section mein heading **How to Join** rakhi hai, saath mein **"Watch this video to get IP"** text aur aapki YouTube video (`[https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl](https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl)`) embedded aur link ke saath add kar di hai[cite: 11].
+* **Leadership Team** ki jagah naya clean heading **Core Team** rakha hai[cite: 12].
+* **All / Owners / Admins / Developers / Mods** wali filter patti (`#staff-filters`) hata di hai[cite: 12, 13].
+* **FAQ** section (`#faq` aur navbar `FAQ` link) hata diya hai[cite: 9, 14].
 
 ```html
 <!DOCTYPE html>
@@ -17,7 +21,6 @@ Yeh raha poora updated HTML code:
       --bg-base: #090612;
       --bg-surface: #120d21;
       --bg-card: rgba(20, 14, 38, 0.78);
-      --bg-card-hover: rgba(31, 21, 58, 0.92);
       --border-subtle: rgba(139, 92, 246, 0.2);
       --border-bright: rgba(167, 139, 250, 0.5);
       --text-main: #f5f3ff;
@@ -184,28 +187,6 @@ Yeh raha poora updated HTML code:
       font-size: 0.8rem;
     }
 
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      background: rgba(139, 92, 246, 0.1);
-      color: var(--purple-300);
-      font-weight: 600;
-      font-size: 0.86rem;
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(139, 92, 246, 0.2);
-      border-color: var(--border-bright);
-      color: #ffffff;
-    }
-
     .mobile-toggle {
       display: none;
       background: transparent;
@@ -292,7 +273,7 @@ Yeh raha poora updated HTML code:
     .section-head {
       text-align: center;
       max-width: 640px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
     }
 
     .section-kicker {
@@ -354,208 +335,46 @@ Yeh raha poora updated HTML code:
       font-weight: 500;
     }
 
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.15);
-      color: var(--purple-300);
-      border: 1px solid rgba(167, 139, 250, 0.25);
-    }
-
-    .billing-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 36px;
-    }
-
-    .toggle-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .toggle-btn.active {
-      background: var(--purple-600);
-      color: #ffffff;
-      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
-    }
-
-    .ranks-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .rank-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .rank-card.popular {
-      border-color: var(--purple-400);
-      box-shadow: 0 0 36px rgba(124, 58, 237, 0.25);
-    }
-
-    .rank-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-bright);
-    }
-
-    .rank-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 12px 0 18px;
-      color: #ffffff;
-    }
-
-    .rank-price span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .perk-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 24px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .perk-list li::before {
-      content: "✦";
-      color: var(--purple-400);
-      margin-right: 9px;
-    }
-
-    .join-box {
+    .video-box {
       max-width: 780px;
       margin: 0 auto;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 32px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .platform-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 24px;
+    .video-prompt {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--purple-300);
+      margin-bottom: 16px;
     }
 
-    .tab-btn {
-      flex: 1;
-      padding: 11px 16px;
-      border-radius: 12px;
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
       border: 1px solid var(--border-subtle);
-      background: rgba(18, 13, 33, 0.7);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: #05030c;
+      margin-bottom: 18px;
     }
 
-    .tab-btn.active {
-      background: rgba(124, 58, 237, 0.25);
-      border-color: var(--purple-400);
-      color: #ffffff;
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
-    .steps-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .step-item {
+    .video-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 18px;
-      border-radius: var(--radius-sm);
-      background: rgba(9, 6, 18, 0.65);
-      border: 1px solid rgba(139, 92, 246, 0.14);
-    }
-
-    .step-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(139, 92, 246, 0.2);
-      color: var(--purple-300);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .code-pill {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(139, 92, 246, 0.14);
-      color: var(--purple-300);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      border: 1px solid rgba(167, 139, 250, 0.25);
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--purple-600);
-      border-color: var(--purple-400);
-      color: #ffffff;
     }
 
     .staff-grid {
@@ -638,60 +457,6 @@ Yeh raha poora updated HTML code:
       border-color: var(--purple-400);
     }
 
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      padding: 18px 22px;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.98rem;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-    }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-      padding: 0 22px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .faq-item.open .faq-a {
-      max-height: 240px;
-      padding: 0 22px 18px;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-      color: var(--purple-400);
-    }
-
-    .faq-plus {
-      font-size: 1.3rem;
-      transition: transform 0.25s ease;
-    }
-
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 36px 0;
@@ -709,32 +474,6 @@ Yeh raha poora updated HTML code:
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 12, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-bright);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
     .toast {
@@ -762,7 +501,6 @@ Yeh raha poora updated HTML code:
 
     @media (max-width: 960px) {
       .staff-grid { grid-template-columns: repeat(2, 1fr); }
-      .ranks-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
@@ -798,10 +536,8 @@ Yeh raha poora updated HTML code:
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#store">Store</a></li>
         <li><a href="#join">How to Join</a></li>
         <li><a href="#staff">Staff</a></li>
-        <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div style="display:flex;align-items:center;gap:10px;">
@@ -840,34 +576,34 @@ Yeh raha poora updated HTML code:
       </div>
     </section>
 
-    <section id="store" class="reveal">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Support The Network</div>
-          <h2 class="section-title">Ranks &amp; Perks</h2>
-          <p class="section-desc">Unlock cosmetic tags, extra homes, and community perks while keeping gameplay fair.</p>
-          <div class="billing-toggle" style="margin-top:20px;">
-            <button class="toggle-btn active" id="btn-monthly">Monthly</button>
-            <button class="toggle-btn" id="btn-lifetime">Lifetime</button>
-          </div>
-        </div>
-        <div class="ranks-grid" id="ranks-grid"></div>
-      </div>
-    </section>
-
     <section id="join" class="reveal">
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">Connect In Seconds</div>
           <h2 class="section-title">How to Join</h2>
-          <p class="section-desc">Play from PC or mobile/console with crossplay support.</p>
+          <p class="section-desc">Watch this video to get IP</p>
         </div>
-        <div class="join-box">
-          <div class="platform-tabs">
-            <button class="tab-btn active" id="tab-java">Java Edition</button>
-            <button class="tab-btn" id="tab-bedrock">Bedrock Edition</button>
+        <div class="video-box">
+          <p class="video-prompt">Watch this video to get IP</p>
+          <div class="video-frame-wrap">
+            <iframe
+              id="join-video-iframe"
+              src="https://www.youtube.com/embed/jaSWn3tbKUM"
+              title="How to Join BHALO NETWORK"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
           </div>
-          <div class="steps-list" id="join-steps"></div>
+          <div class="video-actions">
+            <a
+              href="https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Watch on YouTube ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -876,22 +612,11 @@ Yeh raha poora updated HTML code:
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">The People Behind The Magic</div>
-          <h2 class="section-title">Leadership Team</h2>
+          <h2 class="section-title">Core Team</h2>
           <p class="section-desc">Meet the team managing BHALO NETWORK.</p>
         </div>
 
-        <div class="filter-row" id="staff-filters"></div>
         <div class="staff-grid" id="staff-grid"></div>
-      </div>
-    </section>
-
-    <section id="faq" class="reveal">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Quick Answers</div>
-          <h2 class="section-title">Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list" id="faq-list"></div>
       </div>
     </section>
   </main>
@@ -902,20 +627,6 @@ Yeh raha poora updated HTML code:
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="rank-modal">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 id="modal-rank-title" style="font-size:1.3rem;">Rank Details</h3>
-        <button class="btn-ghost" id="close-modal" style="padding:5px 11px;">✕</button>
-      </div>
-      <p id="modal-rank-price" class="code-pill" style="display:inline-block;margin-bottom:14px;"></p>
-      <ul class="perk-list" id="modal-rank-perks"></ul>
-      <a href="#" id="modal-discord-link" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">
-        Open Discord Store Channel ↗
-      </a>
-    </div>
-  </div>
-
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
@@ -925,9 +636,8 @@ Yeh raha poora updated HTML code:
       heroPill: "WELCOME TO BHALO NETWORK • SEASON 4",
       heroSubtitle:
         "A community built to connect, explore and create experiences together. Discover BHALO NETWORK — seamless Java & Bedrock crossplay with smooth performance.",
-      serverIp: "play.bhalonetwork.net",
-      bedrockPort: "19132",
-      versions: "1.16 – 1.21",
+      joinVideoUrl: "https://youtu.be/jaSWn3tbKUM?si=We1UYrCdMGKJqkwl",
+      joinVideoEmbed: "https://www.youtube.com/embed/jaSWn3tbKUM",
       discordUrl: "https://discord.gg/your-invite",
       footerText: "© 2027 BHALO NETWORK. Not affiliated with Mojang AB or Microsoft.",
 
@@ -936,53 +646,10 @@ Yeh raha poora updated HTML code:
         { label: "Online Members", value: 33, suffix: "+" }
       ],
 
-      ranks: [
-        {
-          name: "VIP",
-          badge: "Starter",
-          monthly: "$4.99",
-          lifetime: "$14.99",
-          popular: false,
-          perks: [
-            "Custom [VIP] chat & tab prefix",
-            "Up to 5 /sethome locations",
-            "Join full game lobbies",
-            "Monthly VIP cosmetic key"
-          ]
-        },
-        {
-          name: "MVP",
-          badge: "Most Popular",
-          monthly: "$9.99",
-          lifetime: "$29.99",
-          popular: true,
-          perks: [
-            "Glowing [MVP] badge & colored chat",
-            "Up to 12 /sethome locations",
-            "Access to /workbench & /enderchest",
-            "Exclusive lobby particle trails"
-          ]
-        },
-        {
-          name: "BHALO+",
-          badge: "Elite",
-          monthly: "$19.99",
-          lifetime: "$54.99",
-          popular: false,
-          perks: [
-            "Animated [BHALO+] purple tag",
-            "Unlimited /sethome & /nick access",
-            "Priority queue on new season launches",
-            "VIP Discord role + monthly crate bundle"
-          ]
-        }
-      ],
-
       staff: [
         {
           name: "BhaloOwner",
           role: "Founder / Owner",
-          category: "Owners",
           avatarUrl: "",
           mcUsername: "",
           discord: "bhaloowner"
@@ -990,7 +657,6 @@ Yeh raha poora updated HTML code:
         {
           name: "AryanDev",
           role: "Lead Developer",
-          category: "Developers",
           avatarUrl: "",
           mcUsername: "",
           discord: "aryandev"
@@ -998,7 +664,6 @@ Yeh raha poora updated HTML code:
         {
           name: "ZainAdmin",
           role: "Network Admin",
-          category: "Admins",
           avatarUrl: "",
           mcUsername: "",
           discord: "zainadmin"
@@ -1006,25 +671,9 @@ Yeh raha poora updated HTML code:
         {
           name: "ShadowMod",
           role: "Head Moderator",
-          category: "Mods",
           avatarUrl: "",
           mcUsername: "",
           discord: "shadowmod"
-        }
-      ],
-
-      faqs: [
-        {
-          q: "Which Minecraft versions are supported?",
-          a: "BHALO NETWORK supports both Java Edition and Bedrock Edition across versions 1.16 through 1.21."
-        },
-        {
-          q: "Can Bedrock players join with friends on Java?",
-          a: "Yes! Crossplay is enabled so Java and Bedrock players can explore modes and team up together."
-        },
-        {
-          q: "How do I get support or apply for staff?",
-          a: "Join our official Discord server using the button above to open a support ticket or check open applications."
         }
       ]
     };
@@ -1049,7 +698,6 @@ Yeh raha poora updated HTML code:
     document.getElementById("footer-text").textContent = CONFIG.footerText;
     document.getElementById("nav-discord-btn").href = CONFIG.discordUrl;
     document.getElementById("hero-discord-btn").href = CONFIG.discordUrl;
-    document.getElementById("modal-discord-link").href = CONFIG.discordUrl;
 
     const mobileToggle = document.getElementById("mobile-toggle");
     const navLinks = document.getElementById("nav-links");
@@ -1078,157 +726,23 @@ Yeh raha poora updated HTML code:
           const p = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - p, 3);
           const current = s.value * eased;
-          const formatted = s.decimals
-            ? current.toFixed(s.decimals)
-            : Math.floor(current).toLocaleString();
-          el.textContent = `${formatted}${s.suffix || ""}`;
+          el.textContent = `${Math.floor(current).toLocaleString()}${s.suffix || ""}`;
           if (p < 1) requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
       });
     }
 
-    let billingCycle = "monthly";
-    const ranksGrid = document.getElementById("ranks-grid");
-    const btnMonthly = document.getElementById("btn-monthly");
-    const btnLifetime = document.getElementById("btn-lifetime");
-    const modal = document.getElementById("rank-modal");
-
-    function renderRanks() {
-      ranksGrid.innerHTML = "";
-      CONFIG.ranks.forEach((r) => {
-        const price = billingCycle === "monthly" ? r.monthly : r.lifetime;
-        const unit = billingCycle === "monthly" ? "/mo" : " once";
-        const card = document.createElement("div");
-        card.className = `rank-card ${r.popular ? "popular" : ""}`;
-        card.innerHTML = `
-          <div>
-            <span class="tag">${r.badge}</span>
-            <h3 style="font-size:1.4rem;margin-top:12px;">${r.name}</h3>
-            <div class="rank-price">${price}<span>${unit}</span></div>
-            <ul class="perk-list">${r.perks.map((p) => `<li>${p}</li>`).join("")}</ul>
-          </div>
-          <button class="btn-primary" style="width:100%;">View Perks</button>
-        `;
-        card.querySelector("button").addEventListener("click", () => {
-          document.getElementById("modal-rank-title").textContent = `${r.name} Rank`;
-          document.getElementById("modal-rank-price").textContent = `${price}${unit}`;
-          document.getElementById("modal-rank-perks").innerHTML = r.perks.map((p) => `<li>${p}</li>`).join("");
-          modal.classList.add("open");
-        });
-        ranksGrid.appendChild(card);
-      });
-    }
-
-    btnMonthly.addEventListener("click", () => {
-      billingCycle = "monthly";
-      btnMonthly.classList.add("active");
-      btnLifetime.classList.remove("active");
-      renderRanks();
-    });
-
-    btnLifetime.addEventListener("click", () => {
-      billingCycle = "lifetime";
-      btnLifetime.classList.add("active");
-      btnMonthly.classList.remove("active");
-      renderRanks();
-    });
-
-    document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
-
-    renderRanks();
-
-    let platform = "java";
-    const joinStepsEl = document.getElementById("join-steps");
-    const tabJava = document.getElementById("tab-java");
-    const tabBedrock = document.getElementById("tab-bedrock");
-
-    function renderJoinSteps() {
-      const steps =
-        platform === "java"
-          ? [
-              { n: "1", text: "Open Minecraft Java Edition", right: `<span class="code-pill">${CONFIG.versions}</span>` },
-              { n: "2", text: "Go to Multiplayer → Add Server", right: "" },
-              {
-                n: "3",
-                text: `Enter IP: <span class="code-pill">${CONFIG.serverIp}</span>`,
-                right: `<button class="btn-ghost" onclick="copyText('${CONFIG.serverIp}', 'Copied IP')">Copy IP</button>`
-              }
-            ]
-          : [
-              { n: "1", text: "Open Minecraft Bedrock Edition", right: `<span class="code-pill">${CONFIG.versions}</span>` },
-              { n: "2", text: `Server Address: <span class="code-pill">${CONFIG.serverIp}</span>`, right: `<button class="btn-ghost" onclick="copyText('${CONFIG.serverIp}', 'Copied IP')">Copy IP</button>` },
-              { n: "3", text: `Port: <span class="code-pill">${CONFIG.bedrockPort}</span>`, right: `<button class="btn-ghost" onclick="copyText('${CONFIG.bedrockPort}', 'Copied Port')">Copy Port</button>` }
-            ];
-
-      joinStepsEl.innerHTML = steps
-        .map(
-          (st) => `
-          <div class="step-item">
-            <div class="step-left">
-              <span class="step-num">${st.n}</span>
-              <div>${st.text}</div>
-            </div>
-            ${st.right}
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    tabJava.addEventListener("click", () => {
-      platform = "java";
-      tabJava.classList.add("active");
-      tabBedrock.classList.remove("active");
-      renderJoinSteps();
-    });
-
-    tabBedrock.addEventListener("click", () => {
-      platform = "bedrock";
-      tabBedrock.classList.add("active");
-      tabJava.classList.remove("active");
-      renderJoinSteps();
-    });
-
-    renderJoinSteps();
-
-    const staffFilters = document.getElementById("staff-filters");
     const staffGrid = document.getElementById("staff-grid");
-    const categories = ["All", "Owners", "Admins", "Developers", "Mods"];
-    let activeCategory = "All";
-
     function getInitials(name) {
       const clean = (name || "BN").replace(/[^a-zA-Z0-9]/g, "");
       if (clean.length <= 2) return clean.toUpperCase();
       return (clean[0] + clean[clean.length - 1]).toUpperCase();
     }
 
-    function renderFilters() {
-      staffFilters.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.className = `filter-btn ${activeCategory === cat ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderFilters();
-          renderStaff();
-        });
-        staffFilters.appendChild(btn);
-      });
-    }
-
     function renderStaff() {
       staffGrid.innerHTML = "";
-      const list =
-        activeCategory === "All"
-          ? CONFIG.staff
-          : CONFIG.staff.filter((m) => m.category === activeCategory);
-
-      list.forEach((m) => {
+      CONFIG.staff.forEach((m) => {
         const imgSrc =
           m.avatarUrl && m.avatarUrl.trim()
             ? m.avatarUrl.trim()
@@ -1257,23 +771,7 @@ Yeh raha poora updated HTML code:
       });
     }
 
-    renderFilters();
     renderStaff();
-
-    const faqList = document.getElementById("faq-list");
-    CONFIG.faqs.forEach((item, idx) => {
-      const div = document.createElement("div");
-      div.className = `faq-item ${idx === 0 ? "open" : ""}`;
-      div.innerHTML = `
-        <button class="faq-q">
-          <span>${item.q}</span>
-          <span class="faq-plus">+</span>
-        </button>
-        <div class="faq-a">${item.a}</div>
-      `;
-      div.querySelector(".faq-q").addEventListener("click", () => div.classList.toggle("open"));
-      faqList.appendChild(div);
-    });
 
     const observer = new IntersectionObserver(
       (entries) => {
